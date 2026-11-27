@@ -23,7 +23,7 @@ For Claude Code, use its config directory's skills folder; for Pi, use its agent
 
 | Area | Skills |
 | --- | --- |
-| Unattended work and review | overnight, council, how, statechart |
+| Unattended work and review | overnight, [fleet-routing](skills/fleet-routing/SKILL.md), council, how, statechart |
 | Pull requests | file-pr, modernize |
 | Communication | bro, ketchup, ketchup-video, unslop |
 | Creative thinking | [be-unreasonable](skills/be-unreasonable/SKILL.md) |
