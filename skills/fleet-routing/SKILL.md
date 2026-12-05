@@ -5,58 +5,57 @@ description: Choose lane leads, workers and independent reviewers for delegated 
 
 # Fleet routing
 
-Keep the user's chosen lead in charge. A lead can dispatch a worker directly. Add a lane lead when a workstream needs its own owner for decisions, worker coordination and acceptance. Use this skill as the single source for routing defaults and lane exceptions on Aryan’s machine. Apply it when delegation is authorized. Honor explicit instructions for the current task and applicable repository checks.
+Keep the user's chosen lead in charge. A lead can dispatch a worker directly. Add a lane lead when a workstream needs its own owner for decisions, worker coordination and acceptance. Apply it when delegation is authorized. Honor explicit instructions for the current task and applicable repository checks.
 
-Use short route names in briefs and handoffs: **CX** = Codex CPA, **CL** = Claude CPA, **K** = Kiro CPA, **AGY** = Antigravity, **Codex** = the direct Codex provider. Write model and route together, e.g. `Opus@CL` or `Sol@CX`. CPA handles account allocation within each pool. When two routes suit the task and both report current quota, favor the pool with more usable capacity relative to its reset. AGY Gemini models share capacity. Opus on AGY draws on a separate Claude quota. When T3 has no AGY quota reading, proceed with visible workload and recent dispatches. Treat remaining AGY capacity as unknown. Skip routes known to be exhausted or unavailable. If headroom cannot be compared, favor the less busy eligible pool for that model family. When visible workloads offer no preference, alternate using the last comparable dispatch visible to the lead. Keep an active worker on its route.
+For new dispatches, the lane lead owns the review scope and round count. The owning orchestrator watches for repeated findings, fixes that introduce regressions, and work that has shifted outside the implementer's specialty. Either can intervene at the first sign of churn, within the authority already delegated.
 
-When the user selects **Orchestrator (Neon)@AGY**, Neon plans and Hydrogen executes inside Antigravity. Use explicit T3 dispatch for cross-provider assignments. For T3 dispatch, select the `antigravity` provider instance. Its `orchestrator_capabilities` short list may omit eligible models. Search by exact slug before declaring a route unavailable.
+Use short route names in briefs and handoffs: **CX** = Codex CPA, **CL** = Claude CPA, **K** = Kiro CPA, **AGY** = Antigravity, **Codex** = the direct Codex provider. Write model and route together, e.g. `Opus@CL` or `Sol@CX`. CPA handles account allocation within each pool. When two routes suit the task and both report current quota, favor the pool with more usable capacity relative to its reset. Neon parents, standalone Neon workers and Hydrogen workers share AGY Gemini quota. After a quota error, repeated throttling, or sustained delays that block the lane, give the next eligible implementation to Sol@CX. Opus on AGY draws on a separate Claude quota. When T3 has no AGY quota reading, proceed with visible workload and recent dispatches. Treat remaining AGY capacity as unknown. Skip routes known to be exhausted or unavailable. If headroom cannot be compared, favor the less busy eligible pool for that model family. When visible workloads offer no preference, alternate using the last comparable dispatch visible to the lead. Keep an active worker on its route.
 
-| AGY selection | T3 model slug | Reasoning option when overriding the default |
-| --- | --- | --- |
-| Opus | `claude-opus-5-5` | `thought_level` accepts `low`, `medium`, or `high` |
-| Standalone Neon | `gemini-4-neon` | `thought_level` accepts `low`, `medium`, `high`, or `xhigh` |
-| Hydrogen | `gemini-4-hydrogen` | Same levels as standalone Neon |
-| Orchestrator (Neon) | `gemini-pro-orchestrator-neon` | Omit the option unless T3 advertises one |
+**Reasoning effort.** For every new dispatch (lane lead, worker, advisor, reviewer or recheck), explicitly select `high` when the route supports it. Use the effort option advertised for that exact model and provider. The owning orchestrator or lane lead may lower or raise effort for the task. An explicit user choice takes precedence. If the route offers effort levels without `high`, the lead chooses a supported level. If it exposes no effort control, omit the option.
+
+For AGY workers in T3, use `delegate_task` with `target.providerInstanceId: "antigravity"` and the exact worker slug (`gemini-4-neon`, `gemini-4-hydrogen`, or `claude-opus-5-5`). Search the full catalog if the shortlist omits a model.
 
 ## Choose who does the work
 
 | Decision | Default route |
 | --- | --- |
-| Someone needs to own a lane | **Opus 5.5 on CL or AGY**, default effort. When quota is unknown, count substantial UI/UX work on CL alongside other active Opus work. If CL is carrying that work and AGY Claude is less busy, give the next eligible lane to AGY. Start on CL when neither workload nor prior dispatch is visible. Sonnet 5.5 on CL can own straightforward coordination. Opus on K is the fallback when neither Opus route is available. |
-| The scope is bounded and the answer is cheap to check | **Haiku 5.5 · K**, default effort. Examples include matching issues, inventorying callers and implementing a function against an executable contract. |
+| Someone needs to own a lane | **Opus 5.5 on CL or AGY**. When quota is unknown, count substantial UI/UX work on CL alongside other active Opus work. If CL is carrying that work and AGY Claude is less busy, give the next eligible lane to AGY. Start on CL when neither workload nor prior dispatch is visible. Sonnet 5.5 on CL can own straightforward coordination. Opus on K is the fallback when neither Opus route is available. |
+| The scope is bounded and the answer is cheap to check | **Haiku 5.5 · K**. Examples include matching issues, inventorying callers and implementing a function against an executable contract. |
 | The failure is open-ended and you still need to find a reproducer or a discriminating signal | **Kiro Auto · K**, model ID `kiro-auto`, with the relevant tools. Give it the observed failure, repo or data source, and a condition that distinguishes a fix from a guess. |
 | A failing command or test gives the worker a repeatable feedback loop | **Hydrogen@AGY** owns terminal debugging, implementation and repair. Give it the command, expected behavior and relevant files. |
-| UI/UX implementation | **Opus 5.5 · CL** builds the interface. Hand the diff, screenshots and expected behavior to a fresh **Sol 6.2 · CX** for review. |
-| A substantial non-UI change is already understood | **Sol 6.2 on CX** or **standalone Neon on AGY** can own a multi-file change, contract or migration. Start with Sol when there is no dispatch history or quota signal. Neon can take large-context changes while CX is healthy, or pick up the next suitable change when CX is busy or running low. Apply the quota tie-breaker to equally suitable assignments. Escalate a narrowed implementation problem to Astra on CX with the failing example and what the worker tried. |
+| UI/UX implementation | **Opus 5.5 · CL** builds the interface. Use the visual acceptance guidance below for review. |
+| The hard part of a non-UI change is reconciling a contract across components or repos | Give **standalone Neon@AGY** first choice. For example, ask it to align the retry status a starter emits with how a coordinator interprets it. |
+| A non-UI implementation or fix has a clear contract | **Hydrogen@AGY** and **Sol@CX** can each own the whole change, including multi-file fixes. Use a permitted acceptance check such as a contract comparison or hosted CI result when local tests are off. Escalate a narrowed hard problem to Astra on CX with the failing example and what the worker tried. |
 | The work requires Chrome automation, computer use, or the Teams or Outlook connectors | Use **Codex**. If the required tool is only available in the Codex app, hand that step to the app. |
 
-Use a plain brief with the outcome, owned files or issue, relevant tools, and an observable acceptance condition. Keep routine effort at the provider default. For an exact scheduling or data problem, give the worker Python or SQL and a way to check its answer. When delegating a lane, pass the applicable routes and explicitly authorize the lead to dispatch within that scope. Confirm the selected provider and model when the host exposes them. Report an unavailable route before claiming a worker ran there.
+For new non-UI assignments either Hydrogen or Sol can own, aim for **1:1 by implementation dispatches**. Choose the worker with fewer recent comparable assignments visible to the lead. Start with Hydrogen on a tie or with no history. For two equally suitable parallel tasks, give one to each. Count each explicit implementation worker once, including in-flight work. Exclude reviews and parent turns from that count. Honor explicit routes, required tools and capacity limits.
+
+Use a plain brief with the outcome, owned files or issue, relevant tools, and an observable acceptance condition. For an exact scheduling or data problem, give the worker Python or SQL and a way to check its answer. When delegating a lane, pass the applicable routes and explicitly authorize the lead to dispatch within that scope. Confirm the selected provider, model and reasoning effort when the host exposes them. Report an unavailable route before claiming a worker ran there.
 
 ## Accept or escalate
 
-Run the permitted executable acceptance check first. If execution is restricted, give the reviewer the available evidence and identify what remains unverified. Carry applicable workspace testing and capacity instructions into delegated briefs. When judgment matters, give a fresh, full-capability reviewer the expected behavior, the change and the check results. For general verification, choose one reviewer from a different model family than the author. Give the review to a fresh instance that took no part in planning or implementing the change. Use standalone Neon for a Neon review assignment. A Neon planner reviewing its own Hydrogen executor is part of implementation. Named lane assignments below take precedence.
+Run the permitted executable acceptance check first. If execution is restricted, give the reviewer the available evidence and identify what remains unverified. Carry applicable workspace testing and capacity instructions into delegated briefs. When judgment matters, give a fresh, full-capability reviewer the expected behavior, the change and the check results. For general verification, choose one reviewer from a different model family than the author. Give the review to a fresh instance that took no part in planning or implementing the change. Use standalone Neon for a Neon review assignment.
+
+For new dispatches, use this review sequence:
+
+1. **Set the contract.** Every review brief names the revision, supported behavior, acceptance checks, and excluded classes of edge cases. Round 1 audits the full agreed scope. Ask reviewers returning `CHANGES` to tie each blocker to an in-scope failure and give a reproducer or observable evidence.
+2. **Recheck the fix.** Give the fresh reviewer the same contract, prior findings and dispositions, the diff since the reviewed revision, and new check results. Verify the fixes and regressions the delta could introduce. Reopen the full audit only if the architecture or approach changed.
+3. **Settle code before visual acceptance.** Once code passes, send the named visual reviewer evidence from that revision. If a later patch affects a reviewed state, refresh its screenshots and recheck that state after code settles. Code and visual checks on one revision may belong to the same round.
+4. **Stop after two rounds.** If round 2 still returns `CHANGES`, the lane stops patching and requesting reviews. Send the owning orchestrator (or owning lead for a direct worker) the contract, remaining findings, attempted fixes, evidence, and a recommended decision. Changing reviewer, gate, or implementer does not restart the count.
+
+For a real in-scope defect, the owner assigns the narrowed fix to a suitable implementer. For example, hand precision math, permission transitions, or a CSS contrast calculation to Sol@CX or Astra@CX when the UI author’s fixes keep failing. Name the verifier and the specific follow-up check before resuming. For unsupported cases, record the scope decision and residuals as follow-ups. Accept when the agreed contract and required checks pass, merge only with existing authority, or park the change if a workaround is preferable.
 
 | Work under review | Independent verifier |
 | --- | --- |
 | Sol- or Astra-written code | Fresh Opus on CL or AGY, or standalone Neon on AGY. |
-| Claude-written code, including Haiku, or Kiro Auto output | Fresh Sol on CX or standalone Neon on AGY. Prefer Astra on CX for difficult changes. Auto’s underlying model is opaque. |
-| Neon- or Hydrogen-written work, including Neon Orchestrator tasks | Fresh Sol on CX or Opus on CL or AGY. |
-| UI/UX implementation and visual acceptance | Sol 6.2 on CX reviews the diff, actual screenshots, intended behavior and relevant states. Exercise the interaction when permitted and needed to demonstrate the behavior. |
+| Claude-written code, including Haiku | Prefer fresh standalone Neon on AGY for routine code reviews and scoped rechecks. Use fresh Sol or Astra on CX for higher-risk changes such as permissions, state transitions, migrations or cross-service contracts. |
+| Kiro Auto output | Fresh Sol on CX or standalone Neon on AGY. Prefer Astra on CX for difficult changes. Auto’s underlying model is opaque. |
+| Neon- or Hydrogen-written work | Fresh Sol or Astra on CX. |
+| UI/UX implementation and visual acceptance | Default to fresh Sol on CX for visual acceptance. Use fresh Fable on K when the task explicitly assigns it visual acceptance. Give the reviewer the diff, actual screenshots, intended behavior and relevant states. Exercise the interaction when permitted and needed to demonstrate the behavior. |
 
 Any lane lead may consult **Fable@K** (`claude-fable-5.2`) when they need help with an architecture decision, a consequential tradeoff, design or taste, or another question that would benefit from a second opinion. The lead can initiate the consult within the delegated scope. Give Fable the actual question, relevant constraints, and options or evidence already available. The lead owns the decision and records the rationale when it affects the lane. An advisory opinion does not fulfill an independent acceptance check.
 
 Use full-capability independent verifiers and exclude Hydrogen from verifier routes, including fallbacks. If a required route is unavailable, report it and follow the host’s provider-selection rules. Preserve repository-required checks and reviews.
-
-### Lane-specific verification
-
-These assignments take precedence over the general verifier table. Pass the lane name and applicable assignment to children and grandchildren.
-
-| Lane | Code verification | UI/UX and visual acceptance |
-| --- | --- | --- |
-| Kroll | Fresh Sol 6.2 or Astra 6.2 on CX | Fresh Sol 6.2 on CX |
-| Enterprise Polish | Fresh Sol 6.2 or Astra 6.2 on CX | Fresh Fable 5.2 on K (`claude-fable-5.2`), until Aryan changes this exception |
-
-For Enterprise Polish visual acceptance, give Fable the same diff, screenshots, intended behavior, relevant states and permitted interaction evidence specified above. In other lanes Fable retains its advisory role.
 
 On failure, pass the reproducer, expected and observed behavior, attempted fix and evidence to the next worker. Return changes in scope or cross-lane commitments to the owning lead. Record the result and next action on the shared issue when the workflow calls for it.
 
