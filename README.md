@@ -23,14 +23,14 @@ For Claude Code, use its config directory's skills folder; for Pi, use its agent
 
 | Area | Skills |
 | --- | --- |
-| Unattended work and review | overnight, [sicko-mode](skills/sicko-mode/SKILL.md), [fleet-routing](skills/fleet-routing/SKILL.md), council, how, statechart |
+| Unattended work and review | overnight, [sicko-mode](skills/sicko-mode/SKILL.md), [fleet-routing](skills/fleet-routing/SKILL.md), [fleet-shadow](skills/fleet-shadow/SKILL.md), council, how, statechart |
 | Pull requests | file-pr, modernize |
 | Communication | bro, ketchup, ketchup-video, unslop |
 | Creative thinking | [be-unreasonable](skills/be-unreasonable/SKILL.md) |
 | Product development | frontend-design, webapp-testing, mcp-builder, app-demo-video |
 | Documents | docx, pdf, pptx, xlsx, [doc-coauthoring (upstream)](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/doc-coauthoring) |
 
-There are **21 bundled skills and one optional upstream skill**. To link all 22, run `python3 install.py --target /path/to/skills --all`. This fetches only the pinned doc-coauthoring text from its publisher and checks its SHA-256 before linking it. Installing bundled skills makes no network calls. Existing unrelated files and skills are never replaced. To uninstall, remove only the symlinks created by the installer.
+There are **22 bundled skills and one optional upstream skill**. To link all 23, run `python3 install.py --target /path/to/skills --all`. This fetches only the pinned doc-coauthoring text from its publisher and checks its SHA-256 before linking it. Installing bundled skills makes no network calls. Existing unrelated files and skills are never replaced. To uninstall, remove only the symlinks created by the installer.
 
 Python 3.9+ and a filesystem with directory symlink support are needed for installation. Individual skills have their own runtime dependencies. In particular, statechart needs a TypeScript-capable runtime, Java and TLC; app-demo-video uses ffmpeg, ffprobe and uv. Model weights, test footage, provider configuration and logins are not included.
 
