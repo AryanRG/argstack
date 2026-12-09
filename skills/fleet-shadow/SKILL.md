@@ -13,7 +13,7 @@ Pair this skill with `$fleet-routing` (model/route selection and cross-family ve
   - Route engineering work to an **existing peer lane lead** (`t3_thread_send`, one-way) or spin up a **dedicated lane lead** (per `$fleet-routing`: `Opus@CL/AGY` or `Sonnet@CL` for straightforward coordination) to own workers, reviews, remote tests, and merges.
   - Reserve direct one-shot delegates under Fleet Shadow strictly for **fleet-level admin/comms tasks** (e.g. a Codex Outlook draft), never multi-PR implementation or code-review loops.
 - **Coordinate, don't bottleneck.** Never pause, cancel, or interrupt healthy running lanes unless the user explicitly asks you to pause them.
-- **Anti-hyperbole triage on external audits and feedback.** Treat external or agent-generated audits, test alerts, and strong complaints as **leads, not gospel**. Verify every claim against live code, CI logs, runtime behavior, and `git log` first. Classify each item as:
+- **Anti-hyperbole triage on external audits and feedback.** Treat external or agent-generated audits, test alerts, and strong complaints as **leads, not gospel**. Start with the cheapest evidence that can confirm or disprove the finding. Broaden the check when the evidence is ambiguous or the impact warrants it. Classify each item as:
   - **`REAL BUG`** — fix product code.
   - **`STALE TEST / ALLOWLIST`** — cite the intentional PR, then update the expectation/fixture.
   - **`FLAKE`** — re-run targeted verification to confirm.
@@ -38,7 +38,7 @@ Pair this skill with `$fleet-routing` (model/route selection and cross-family ve
 ## 4. Organizing Waves, Lanes & Verification
 
 - **Separate fleet oversight from lane execution (`Fleet Shadow → Lane Lead → Workers & Reviewers`):**
-  - Fleet Shadow defines the wave boundaries, disjoint file ownership, and acceptance contract, then hands each workstream to an **existing peer lane lead** (`t3_thread_send`) or a **dedicated lane lead** (per `$fleet-routing`: `Opus@CL/AGY` or `Sonnet@CL` for straightforward coordination).
+  - Fleet Shadow defines the wave boundaries, disjoint file ownership, and acceptance contract. Include any actual deadline or resource ceiling when handing each workstream to an **existing peer lane lead** (`t3_thread_send`) or a **dedicated lane lead** (per `$fleet-routing`: `Opus@CL/AGY` or `Sonnet@CL` for straightforward coordination).
   - The **lane lead** owns worker dispatches (`isolation: "worktree"`), 1:1 `Hydrogen@AGY` / `Sol@CX` split on non-UI tasks, `Opus@CL` on UI, fresh cross-family reviews (max 2 rounds; never Hydrogen as verifier), remote test checkpoints, and merges.
 - **Decompose by contract and disjoint file ownership:**
   - **Wave 0 / 1:** Freeze shared contracts, types, and database migrations first.
