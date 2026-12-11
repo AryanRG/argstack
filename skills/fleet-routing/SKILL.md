@@ -36,14 +36,26 @@ Use a plain brief with the outcome, owned files or issue, relevant tools, and an
 
 Run the permitted executable acceptance check first. If execution is restricted, give the reviewer the available evidence and identify what remains unverified. Carry applicable workspace testing and capacity instructions into delegated briefs. When judgment matters, give a fresh, full-capability reviewer the expected behavior, the change and the check results. For general verification, choose one reviewer from a different model family than the author. Give the review to a fresh instance that took no part in planning or implementing the change. Use standalone Neon for a Neon review assignment.
 
-For new dispatches, use this review sequence:
+Before implementing a change to authentication, provisioning, or a security flow, briefly review who owns the state, which platform primitive already handles it, and what happens on retry or partial failure. Resolve a design choice that needs the user before coding.
+
+For new dispatches, use this review sequence. The round cap governs our agents’ fix loops. When reviewing someone else’s PR, assess each new head on its merits.
 
 1. **Set the contract.** Every review brief names the revision, supported behavior, acceptance checks, and excluded classes of edge cases. Round 1 audits the full agreed scope. Ask reviewers returning `CHANGES` to tie each blocker to an in-scope failure and give a reproducer or observable evidence. Record out-of-scope observations, including adjacent issues and unrequested refactors, only as non-blocking follow-ups in every round.
 2. **Recheck the fix.** Give the fresh reviewer the same contract, prior findings and dispositions, the diff since the reviewed revision, and new check results. Verify the fixes and regressions the delta could introduce. Reopen the full audit only if the architecture or approach changed.
 3. **Settle code before visual acceptance.** Once code passes, send the named visual reviewer evidence from that revision. If a later patch affects a reviewed state, refresh its screenshots and recheck that state after code settles. Code and visual checks on one revision may belong to the same round.
-4. **Stop after two rounds.** If round 2 still returns `CHANGES`, the lane stops patching and requesting reviews. Send the owning orchestrator (or owning lead for a direct worker) the contract, remaining findings, attempted fixes, evidence, and a recommended decision. Changing reviewer, gate, or implementer does not restart the count.
+4. **Decide at round 2.** A second-round `CHANGES` stops automatic patching. Record the reviewed SHA, remaining blockers, reproducers and proposed delta. The lane lead owns the decision. If the lane has escalated, the owning orchestrator or Fleet Shadow decides; one approval covers the lane.
 
-For a real in-scope defect, the owner assigns the narrowed fix to a suitable implementer. For example, hand precision math, permission transitions, or a CSS contrast calculation to Sol@CX or Astra@CX when the UI author’s fixes keep failing. Name the verifier and the specific follow-up check before resuming. For unsupported cases, record the scope decision and residuals as follow-ups. Accept when the agreed contract and required checks pass, merge only with existing authority, or park the change if a workaround is preferable.
+**One narrowed round 3.** The owner may authorize it without asking the user when all of the following hold:
+
+- There are one to three blocking findings, each reproduced on the reviewed revision and within the agreed contract.
+- The fix fits the PR’s original file scope and preserves shared and cross-connector behavior. A shared file already in the PR still needs this check. The owner may drop an earlier shared edit by restoring it exactly to the target base and verifying unaffected consumers.
+- The owner names the implementer and a fresh cross-family reviewer. Give that reviewer the prior findings, the fix diff and its checks. Recheck the fixes and any regressions introduced by that delta.
+
+Flag any proposed expansion into shared code before editing. If shared behavior must change, take one recommendation to the user. For shared connector edits or reversions, the reviewer compares representative unaffected integrations’ descriptions and outcomes before and after the change. Include worst-case input timing when the change affects input processing or performance.
+
+When round 2 uncovers new defects in different areas that the first fixes did not introduce, stop and check the design assumption they share. If the design is at fault, propose a redesign to the user and skip round 3. For other ineligible cases, such as four blockers, missing evidence or a new file outside scope, the owner gathers evidence, drops unnecessary changes or parks the PR. Keep all remaining blockers together when judging eligibility.
+
+**If round 3 returns `CHANGES`, park the PR, bring the user one recommendation, and stop. No round 4.** Changing reviewer, implementer or gate does not reset the count. Accept when the contract and required checks pass. Merge only with existing authority.
 
 | Work under review | Independent verifier |
 | --- | --- |

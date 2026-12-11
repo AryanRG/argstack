@@ -39,7 +39,8 @@ Pair this skill with `$fleet-routing` (model/route selection and cross-family ve
 
 - **Separate fleet oversight from lane execution (`Fleet Shadow → Lane Lead → Workers & Reviewers`):**
   - Fleet Shadow defines the wave boundaries, disjoint file ownership, and acceptance contract. Include any actual deadline or resource ceiling when handing each workstream to an **existing peer lane lead** (`t3_thread_send`) or a **dedicated lane lead** (per `$fleet-routing`: `Opus@CL/AGY` or `Sonnet@CL` for straightforward coordination).
-  - The **lane lead** owns worker dispatches (`isolation: "worktree"`), 1:1 `Hydrogen@AGY` / `Sol@CX` split on non-UI tasks, `Opus@CL` on UI, fresh cross-family reviews (max 2 rounds; never Hydrogen as verifier), remote test checkpoints, and merges.
+  - The **lane lead** owns worker dispatches (`isolation: "worktree"`), 1:1 `Hydrogen@AGY` / `Sol@CX` split on non-UI tasks, `Opus@CL` on UI, fresh cross-family reviews under the `$fleet-routing` round cap (Hydrogen is ineligible as verifier), remote test checkpoints, and merges.
+- **Decide escalated reviews.** When a lane escalates after round 2, apply the narrowed-round-3 criteria in `$fleet-routing`. If eligible, approve it yourself and dispatch through the owning lane lead. If the lead already approved it, record that decision once. Park or narrow other ineligible work locally. Bring the user one recommended option when shared behavior must change, the design needs a decision, or round 3 returns `CHANGES`. No round 4.
 - **Decompose by contract and disjoint file ownership:**
   - **Wave 0 / 1:** Freeze shared contracts, types, and database migrations first.
   - **Parallel waves:** Give each lane lead an explicit owned-file scope and explicit do-not-touch boundaries against sibling open PRs.
@@ -51,6 +52,7 @@ Pair this skill with `$fleet-routing` (model/route selection and cross-family ve
 
 - **Keep the board tidy:** Settle (`t3_thread_organize`) completed threads once PRs merge, deployments verify, and no follow-up remains. Snooze deferred/scheduled threads instead of leaving them noisy in the active list.
 - **Concise, executive-first updates:** Lead with (1) bottom-line status, (2) any decision or blocker needing the user, and (3) a compact table or tight bullet list of active lanes. No walls of text.
+- **Report self-approved reviews as status.** Example: “Approved narrowed round 3 on #N for two reproduced in-scope misses.” Put only decisions that need the user in the decision list.
 - **Skip unsolicited telemetry:** Do **not** poll or display quota widgets, raw log dumps, or settled/archived noise in routine updates unless explicitly asked.
 - **Report only what you verified:** Cite exact PR numbers, SHAs, CI run IDs, test counts, or live endpoint/DB checks.
 - **External & stakeholder comms:** Load internal stakeholder context on demand (never quote or reference it externally). For executive updates, lead with a visually verified `.png` graphic alongside a clean machine-readable `.md` brief, and **always save outbound email/Teams as drafts** — never send without explicit user go-ahead.
