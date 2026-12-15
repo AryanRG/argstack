@@ -32,8 +32,20 @@ Pair this skill with `$fleet-routing` (model/route selection and cross-family ve
 
 - Every `t3_thread_send` from a Fleet Shadow / Fleet Manager to a peer thread is **strictly one-way**.
 - **Never** tell a peer thread to "report back", "ping Fleet Shadow", or call `t3_thread_send` back to you. Explicitly instruct peers to write updates in their own thread only.
-- Read peer threads on demand (`t3_thread_read`) when the user asks for status or when coordinating the next wave.
+- Read only the relevant new results on a completion notice, a user request or when coordinating the next wave.
 - Use `mode: "auto"` to steer or start a peer cleanly; avoid `restart` unless a thread is genuinely wedged. Never call `t3_thread_interrupt` on a delegated child (use `task_cancel` for unwanted delegates).
+
+### Wake on completion in T3
+
+- For a fresh lane whose result needs a decision, acceptance or follow-up, use `t3_thread_launch` **from the owning Shadow** with its verified `projectId`, a first `message`, explicit model and effort, `notifyOnCompletion: true`, and a stable `clientRequestId` for retries of this launch. Record the returned thread and run IDs. Skip the notice for fire-and-forget work. A delegated task already wakes its parent.
+- Finish other independent work, then **end the turn**. T3 queues a separate turn for each notice after the first run and its delegated work settle. Do not poll, sleep, schedule checks, or ask a lane to message back. For a wave with one acceptance decision, prefer one notifying lead that owns the dependent workers. Never rely on an arbitrary last finisher.
+- On wake, match the project and originating thread/run against the pending handoffs. If already handled, end immediately without a new report, writes or dispatch. Otherwise check for newer work, read the result, and act once within the existing mandate. Failed or cancelled runs are not acceptance. Record all arrivals handled together.
+- A launch notice covers one first run, not future `t3_thread_send` calls. It is best effort and can be lost on restart, a broken connection or timeout. Reconcile unfinished entries on the next natural turn before retrying. `t3_thread_wait` is a bounded wait, not a subscription. If it returns `next`, follow it and end the turn when otherwise done.
+- For a new assignment needing a wake on an idle peer, first check for live work, open PRs, pending input and watches. Pass the successor the predecessor link, verified state, open decisions, ownership and limits. Keep running or obligated lanes in place. Settle a superseded lane only after its successor accepts the handoff and unresolved responsibilities have an explicit owner. Never delete the old thread or replace the Shadow. Reuse the current owner for in-flight corrections. If the host lacks launch notices, state that limitation and reconcile on demand.
+
+### Project brief
+
+When the local project has opted in with `~/.local/share/t3-fleet/<projectId>/route.json`, only its registered Shadow updates the brief during an existing turn. At dispatch, acceptance, a changed blocker or a handoff, run `python3 <skill-dir>/scripts/brief.py <projectId> <your-thread-id>` with the complete brief on stdin. Use four single lines starting with `Now:`, `Next:`, `Needs you:` (or `None` as its value), and `Evidence:`, followed by optional lane bullets with exact links and run IDs for outstanding notices. Keep genuinely pending entries across updates. Distinguish reported from verified outcomes. Omit raw messages, personal data and secrets. This is a local as-of snapshot. If unavailable, keep the status in the thread. Never start a turn solely to refresh a brief.
 
 ## 4. Organizing Waves, Lanes & Verification
 
