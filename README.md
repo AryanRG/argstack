@@ -21,7 +21,7 @@ For Claude Code, use its config directory's skills folder; for Pi, use its agent
 
 ## Coordination
 
-Install `coordinator` to link the entry point, `fleet-routing` and `fleet-shadow` together. Routing owns model and reviewer selection. Shadow owns project scope, handoffs, wakeups and optional status briefs. Installing `council` or `fleet-shadow` separately also links the routing policy. Configure provider aliases for your environment before dispatch. These skills never provision providers or grant permission to use them.
+Install `coordinator` to link the entry point, `fleet-routing` and `fleet-shadow` together. Routing owns model and reviewer selection. Shadow owns project scope, handoffs, wakeups and optional status briefs. Its [questions and status](skills/fleet-shadow/references/questions-and-status.md) guide keeps lanes from standing still on questions and gives a dashboard one line per thread to read. Installing `council` or `fleet-shadow` separately also links the routing policy. Configure provider aliases for your environment before dispatch. These skills never provision providers or grant permission to use them.
 
 Invoke `no-comments` explicitly on a diff or named files. It starts in audit mode. The demo video skill includes capture guidance, motion assets and an export check. Hosted speech is optional and requires explicit permission to transmit the script.
 
