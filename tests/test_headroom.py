@@ -27,7 +27,7 @@ class HeadroomTests(unittest.TestCase):
         for rows in ([], [None], [{}], [self.sample, self.sample],
                      [dict(self.sample, checked="yesterday")],
                      [dict(self.sample, session="a\nb")]):
-            self.assertEqual(quota.render(rows, 1002).count(" unknown"), 4)
+            self.assertEqual(quota.render(rows, 1002).count(" unknown"), 5)
 
     def test_separate_provider_ages(self):
         old = dict(self.sample, deadline=2000)
@@ -35,6 +35,20 @@ class HeadroomTests(unittest.TestCase):
         text = quota.render(rows, 1320)
         self.assertIn("Claude weekly unknown", text)
         self.assertIn("Gemini weekly 42% left", text)
+
+    def test_aggregate_does_not_enable_other_routes(self):
+        gem = dict(self.sample, label="Gemini weekly", overall="71% left")
+        agy = dict(self.sample, label="AGY Claude + GPT weekly", overall="0% left",
+                   session="5h inactive (weekly exhausted)", deadline=1080)
+        text = quota.render([self.sample, gem, agy], 1010)
+        self.assertIn("Gemini weekly 71% left", text)
+        self.assertIn("Claude weekly 42% left", text)
+        self.assertIn("AGY Claude + GPT weekly 0% left | 5h inactive", text)
+        self.assertIn("AGY Claude + GPT weekly unknown", quota.render([gem], 1010))
+        self.assertIn("AGY Claude + GPT weekly unknown", quota.render([gem, agy], 1080))
+        renewed = dict(agy, overall="95% left", session="5h 45%", deadline=1400,
+                       sessionDeadline=1200)
+        self.assertIn("AGY Claude + GPT weekly 95% left | 5h 45%", quota.render([renewed], 1100))
 
     def test_instructions(self):
         for skill in ("fleet-routing", "fleet-shadow"):

@@ -10,6 +10,7 @@ POOLS = {
     "Codex weekly (price weighted)": 300,
     "Claude weekly": 300,
     "Gemini weekly": 900,
+    "AGY Claude + GPT weekly": 900,
     "Kiro monthly": 300,
 }
 
