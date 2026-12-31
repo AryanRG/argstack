@@ -7,12 +7,13 @@ description: Convene independent reviewers for a council on a proposal, implemen
 
 Identify the decision or diff, exact revision where applicable, and review-only scope. Take the user's named panel first. Otherwise use the default roster below, resolving every target against the current catalog before dispatch. A provider instance determines routing and billing: do not drop the instance, normalize dots into hyphens, switch accounts or spend API credits as a fallback.
 
-Default to four seats. Resolve each seat from its configured provider's live model catalog each time the council runs.
+Default to three seats, one per family. Resolve each seat from its configured provider's live model catalog each time the council runs.
 
 - Latest GPT Astra at normal speed on Codex · CLIProxy (`codex_proxy`) for architecture and invariants.
 - Claude Opus 5.6 on Claude · CLIProxy (`claude_proxy`) for regressions and implementation risks.
-- Claude Fable 5.2 on Kiro CPA (`kiro_proxy`, custom `claude-fable-5.2`) for counterexamples, test coverage and operations. This is the only permitted Fable route.
 - Standalone Gemini Neon at `xhigh` on Antigravity (`antigravity`) for integration risks and end-to-end behavior.
+
+Optional fourth seat for high-value advice only. When explicitly authorized to spend API credits, use Fable 5.2 on Pi (`pi_anthropic_api`, `claude-api-credits/api-credits/fable-5-2`) for counterexamples and tradeoffs. It cannot provide independent sign-off. If Pi is absent, report that seat unavailable. No automatic paid dispatch or provider substitution.
 
 Search the full catalog of each specified instance, including models omitted from the picker. For unpinned seats, prefer the highest available explicit numeric version in the requested family (compare version components numerically). Use the advertised model ID verbatim, including any provider prefix. Honor an explicitly requested version. If a route lacks the family, report that seat as unavailable. If version ordering is ambiguous, report the ambiguity. Include the resolved model IDs and provider instances with the council result.
 

@@ -9,18 +9,21 @@ Keep the user's chosen top-level owner. Apply this policy to new assignments. Re
 
 ## Choose the route
 
-| Assignment | Default |
-| --- | --- |
-| Lane leadership, acceptance and verification | Opus 5.6 on Claude CPA (`Opus@CL`) |
-| Implementation including UI, routine changes and repairs | Astra on Codex CPA (`Astra@CX`), normal speed |
-| Investigation and cross-repository analysis | Astra@CX or standalone Neon on Antigravity (`Neon@AGY`) |
-| Architecture, design advice and taste | Astra@CX or Fable 5.2 on Kiro CPA (`Fable@K`) |
-| Browser, computer use or connectors requiring direct Codex | Direct Codex with the needed integration |
+Lane leads are **Opus 5.6@CL** or **standalone Neon@AGY** at `xhigh`. Pick the lead for the work and available capacity. Keep the user's chosen lead in place. The implementation tier never downgrades leadership or verification.
 
-- In T3, CX = `codex_proxy`, CL = `claude_proxy`, K = `kiro_proxy`, AGY = `antigravity` and direct Codex = `codex`. Use the full live catalog, including omitted models. Keep the exact advertised slug and provider. For unversioned families choose the newest stable numeric version. Report an unavailable route. Never silently switch billing, accounts or providers. CPA handles allocation.
-- For Astra in T3 set `serviceTier=default` (Standard) and `reasoningEffort=high` where offered. Reasoning effort is separate from service speed. For Claude use `medium` and enable ultracode where supported, except for trivial work. Leads may adjust effort for the task within user constraints. Persistent mode needs an explicit request.
-- Use standalone Neon only at `xhigh` (`thought_level=xhigh` on Antigravity). Never use Orchestrator (Neon). If the route lacks `xhigh`, report the limitation. Helium may assist where needed. Kiro is exclusively for Fable 5.2 and Fable runs exclusively on Kiro. On `kiro_proxy` select the custom `claude-fable-5.2` entry. The generic `claude-fable-5-2` also appears and advertises different options. Never substitute it or another provider for Fable.
-- For authorized delegation use the host's dispatch tool. In T3 pass the exact model and `target.providerInstanceId` to `delegate_task`. Verify the actual route from returned metadata. Respect capacity limits, testing restrictions and the approved cloud workflow. Use only current availability signals. An old quota date is not evidence of capacity.
+| Implementation pool | Normal | Surplus or exception |
+| --- | --- | --- |
+| Claude CPA (CL, `claude_proxy`) | Sonnet 5.6@CL | Opus 5.6@CL |
+| Antigravity (AGY, `antigravity`) | Helium@AGY | Neon@AGY at `xhigh` |
+| Codex CPA (CX, `codex_proxy`) | Sol 6.2@CX | Astra@CX at normal speed |
+
+Use normal for new implementation, including UI and repairs. Match the task and distribute comparable work across eligible pools. Upgrade within the pool when the user or active host policy enables surplus, when current quota is likely to expire unused, or when a specific hard problem warrants escalation. Assess each pool separately. Respect narrower overrides. Stop using the exception when its scope ends, capacity becomes constrained or the user withdraws it. Without evidence or an active override, use normal. Never infer surplus from an old date, launch extra workers to consume it or interrupt running work.
+
+- For open investigations and cross-repository analysis, use Astra@CX or standalone Neon@AGY. For architecture, design and taste, start with Astra or Neon. Use direct Codex (`codex`) for browser, computer use or connectors that need its integrations.
+- Reserve Fable 5.2 for high-value advisory work. The active route is **Fable@Pi** (`pi_anthropic_api`, `claude-api-credits/api-credits/fable-5-2`). It spends API credits. Use it only within explicit spending authority, never as an automatic fallback. If absent, report the advisory seat unavailable. Kiro is inactive. Only after explicit reactivation may Fable 5.2 use Kiro's custom entry. Never use Kiro for another model.
+- Use the full live catalog, including omitted models. Keep the exact advertised slug and provider. For unversioned families choose the newest stable numeric version. Report an unavailable route. Never silently switch billing, accounts or providers. CPA handles allocation.
+- Use `serviceTier=default` (Standard) and `reasoningEffort=high` for Sol and Astra where offered. For Claude use `medium` and enable ultracode where supported, except for trivial work. Use Helium at `high` where available. Leads can adjust effort within user constraints. Use standalone Neon only with `thought_level=xhigh`. Never use Orchestrator (Neon). If `xhigh` is unavailable, skip Neon. Persistent mode needs an explicit request.
+- For authorized delegation use the host's dispatch tool. In T3 pass the exact model and `target.providerInstanceId` to `delegate_task`. Verify the route from returned metadata. Follow host capacity, testing and cloud rules.
 
 ## Independent verification
 
@@ -28,11 +31,11 @@ Run the permitted acceptance checks. Identify missing evidence. The reviewer mus
 
 | Author | Independent reviewer |
 | --- | --- |
-| Astra or other OpenAI model | Fresh Opus 5.6@CL |
+| Sol, Astra or other OpenAI model | Fresh Opus 5.6@CL or standalone Neon@AGY at `xhigh` |
 | Claude | Fresh Astra@CX at normal speed or standalone Neon@AGY at `xhigh` |
-| Neon, Helium or another Gemini model | Fresh Opus 5.6@CL |
+| Neon, Helium or another Gemini model | Fresh Opus 5.6@CL or Astra@CX at normal speed |
 
-Never use Sol, Hydrogen or a small model for verification, including fallback and visual acceptance. Use actual screenshots and expected interactions for UI review. If a required reviewer is unavailable, report what remains pending.
+Only Opus 5.6, standalone Neon and Astra can sign off. Never use Sol, Sonnet, Helium, Hydrogen or a small model for verification, including fallback and visual acceptance. Use actual screenshots and expected interactions for UI review. If a required reviewer is unavailable, report what remains pending.
 
 Count a completed ultracode verification once when the reviewers were independent and the required checks and family separation are evidenced. Add only missing checks. For consequential changes to access, money, posting, deletion, migrations or production, require a fresh independent cross-family review of the affected behavior. Neither verification nor council advice replaces required tests, browser evidence or live read-back.
 

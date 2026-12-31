@@ -41,8 +41,19 @@ class CollectionTest(unittest.TestCase):
         for name in ("coordinator", "fleet-shadow", "council"):
             self.assertIn("../fleet-routing/SKILL.md", read(name))
             self.assertNotIn("27 Dec", read(name))
-        self.assertNotIn("pi_anthropic_api", read("council"))
-        self.assertIn("kiro_proxy", read("council"))
+        for normal, elevated in [("Sonnet 5.6@CL", "Opus 5.6@CL"),
+                                 ("Helium@AGY", "Neon@AGY"),
+                                 ("Sol 6.2@CX", "Astra@CX")]:
+            self.assertIn(f"| {normal} | {elevated}", policy)
+        self.assertIn("thought_level=xhigh", policy)
+        self.assertIn("serviceTier=default", policy)
+        self.assertIn("Kiro is inactive", policy)
+        self.assertIn("Default to three seats", read("council"))
+        self.assertNotIn("kiro_proxy", read("council"))
+        for text in (policy, read("council")):
+            self.assertIn("pi_anthropic_api", text)
+            self.assertIn("claude-api-credits/api-credits/fable-5-2", text)
+            self.assertNotIn("Fable@K", text)
         self.assertNotIn('mode: "queue"', read("fleet-shadow"))
 
     def test_comment_audit_is_opt_in(self):
