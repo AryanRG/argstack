@@ -28,6 +28,15 @@ Use normal for routine implementation, including low-risk UI, help pages, tests 
 - Use `serviceTier=default` (Standard) and `reasoningEffort=high` for Sol and Astra where offered. For Claude use `medium` and enable ultracode where supported, except for trivial work. Use Helium at `high` where available. Leads can adjust effort within user constraints. Use standalone Neon only with `thought_level=xhigh`. Never use Orchestrator (Neon). If `xhigh` is unavailable, skip Neon. Persistent mode needs an explicit request.
 - For authorized delegation use the host's dispatch tool. In T3 pass the exact model and `target.providerInstanceId` to `delegate_task`. Verify the route from returned metadata. Follow host capacity, testing and cloud rules.
 
+## Check provider headroom
+
+Before a substantial new dispatch or wave, reuse the owner's fresh result or run `~/.local/bin/quota-headroom` once on the execution host. Alternatively run the bundled [reader](scripts/headroom.py) with Python 3. If unavailable, use the uncertainty rule below. It reads QuotaBar locally on the Mac or its expiring snapshot on the VM. No polling or per-worker refreshes.
+
+- Read weekly (Kiro monthly) and applicable five-hour balances separately. Check both refill schedules in IST. Codex uses estimated plan-price weights. The short window may cover fewer seats. A session balance on a seat with no weekly quota is unusable there. Do not apply a subset’s five-hour limit to the rest of the pool. Never treat an unreported window as full or exhausted. Gemini excludes third-party capacity. Percentages across providers represent different allowances.
+- Prefer a suitable pool that can finish before the tighter window runs out. Break ties with capacity likely to expire unused. Skip exhausted routes, preserve explicit pins, risk requirements and independent review, and leave healthy work running. A balance never enables a restricted route or paid fallback.
+- `unknown` includes stale or incomplete readings. It cannot justify surplus. If an imminent decision depends on missing data, a near limit, conflicting signals or seat-level eligibility, use the relevant existing direct check once. Respect stricter live gates. A pooled reading cannot guarantee that one seat has both windows available.
+- Banked resets are separate from scheduled refills. Available, applicable and app-only counts differ. Never count them as spendable headroom or redeem them automatically.
+
 ## Independent verification
 
 Run the permitted acceptance checks. Identify missing evidence. The initial reviewer must be independent of planning and implementation and from a different model family. An advisor who helped shape a change cannot accept it. Return fixes to the original implementer where practical. The same independent reviewer can recheck their own findings using the original reproducer and changed diff. Respect the host's review tools. If it requires a fresh task, use a new review-role `delegate_task` with the prior evidence. Never turn the author into the reviewer.
