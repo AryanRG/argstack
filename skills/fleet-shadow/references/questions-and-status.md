@@ -63,6 +63,8 @@ A coordinator adds a block before that line, alone in its own code block:
     WAITING: <number of finished changes>, oldest <age>, <which>
     UNANSWERED: <person> | <about what> | <since when>
 
+The block is for the dashboard, never a replacement for the message. Put every question to the user in whole sentences above it: what it is about, what to do and how long it takes, what happens without an answer, and your recommendation. Use no ids or internal code words. If nothing is needed, say so.
+
 `DECIDE`, `GOING OUT` and `UNANSWERED` may repeat. Write the block complete each time and drop answered questions. Keep the wording of an open question stable. No secrets or personal data.
 
 Titles are part of the status. Rename a lane when it gets a different task, and keep names the user chose.
