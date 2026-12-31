@@ -18,7 +18,7 @@ Work in a scratch folder outside the repo. Write a TLA+ spec and its config. The
 
 `scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript.
 
-The first model check can install TLC and Java via mise. For offline use, set TLA2TOOLS to a local tla2tools.jar and JAVA to the Java executable. No JAR is bundled.
+The first model check can install TLC and Java via mise. For offline use, set TLA2TOOLS to a local tla2tools.jar and JAVA to the Java executable. The repository ships no JAR. A local install may already provide `tools/tla2tools.jar`. Follow host limits on running Java and use the approved remote runner where required.
 
 ## Write the spec
 

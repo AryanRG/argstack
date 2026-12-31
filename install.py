@@ -11,6 +11,12 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent
 BUNDLED = {p.parent.name: p.parent for p in sorted((ROOT/'skills').glob('*/SKILL.md'))}
 EXTERNAL = json.loads((ROOT/'external-skills.json').read_text())
+SKILL_BUNDLES = {
+    'coordinator': ('coordinator', 'fleet-routing', 'fleet-shadow'),
+    'fleet-shadow': ('fleet-shadow', 'fleet-routing'),
+    'council': ('council', 'fleet-routing'),
+    'diagramming': ('diagramming', 'd2-diagrams', 'excalidraw-diagrams'),
+}
 
 
 def resolve_external(name):
@@ -42,7 +48,11 @@ def main():
         print('\n'.join([*BUNDLED, *(f'{name} (upstream)' for name in EXTERNAL)])); return
     if args.target is None: parser.error('pass --target to choose a skills directory')
     if args.all and args.names: parser.error('choose named skills or --all')
-    names = list(dict.fromkeys(args.names or [*BUNDLED, *(EXTERNAL if args.all else ())]))
+    requested = args.names or [*BUNDLED, *(EXTERNAL if args.all else ())]
+    expanded = []
+    for name in requested:
+        expanded.extend(SKILL_BUNDLES.get(name, (name,)))
+    names = list(dict.fromkeys(expanded))
     unknown = set(names) - BUNDLED.keys() - EXTERNAL.keys()
     if unknown: parser.error('unknown skills: '+', '.join(sorted(unknown)))
     target = args.target.expanduser().resolve()

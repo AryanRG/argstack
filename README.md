@@ -19,19 +19,26 @@ For Claude Code, use its config directory's skills folder; for Pi, use its agent
 - **$council** — “Review this diff read-only. Give me the evidence and the disagreements.” Select real provider/model pairs in your environment; a second route to the same model is not a new model family.
 - **$app-demo-video** — “Show how a user resolves this exception in staging. Make it a conversational walkthrough.” Includes a local editor, captions and optional voiceover; see the [production guide](skills/app-demo-video/references/production.md).
 
+## Coordination
+
+Install `coordinator` to link the entry point, `fleet-routing` and `fleet-shadow` together. Routing owns model and reviewer selection. Shadow owns project scope, handoffs, wakeups and optional status briefs. Installing `council` or `fleet-shadow` separately also links the routing policy. Configure provider aliases for your environment before dispatch. These skills never provision providers or grant permission to use them.
+
+Invoke `no-comments` explicitly on a diff or named files. It starts in audit mode. The demo video skill includes capture guidance, motion assets and an export check. Hosted speech is optional and requires explicit permission to transmit the script.
+
 ## Catalog
 
 | Area | Skills |
 | --- | --- |
-| Unattended work and review | overnight, [sicko-mode](skills/sicko-mode/SKILL.md), [fleet-routing](skills/fleet-routing/SKILL.md), [fleet-shadow](skills/fleet-shadow/SKILL.md), council, how, statechart |
+| Unattended work and review | [coordinator](skills/coordinator/SKILL.md), [no-comments](skills/no-comments/SKILL.md), overnight, [sicko-mode](skills/sicko-mode/SKILL.md), [fleet-routing](skills/fleet-routing/SKILL.md), [fleet-shadow](skills/fleet-shadow/SKILL.md), council, how, statechart |
 | Pull requests | file-pr, modernize |
 | Communication | bro, ketchup, ketchup-video, unslop |
 | Creative thinking | [be-unreasonable](skills/be-unreasonable/SKILL.md) |
 | Product development | frontend-design, webapp-testing, mcp-builder, app-demo-video |
+| Diagrams | [diagramming](skills/diagramming/SKILL.md), [d2-diagrams](skills/d2-diagrams/SKILL.md), [excalidraw-diagrams](skills/excalidraw-diagrams/SKILL.md) |
 | Documents | docx, pdf, pptx, xlsx, [doc-coauthoring (upstream)](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/doc-coauthoring) |
 
-There are **22 bundled skills and one optional upstream skill**. To link all 23, run `python3 install.py --target /path/to/skills --all`. This fetches only the pinned doc-coauthoring text from its publisher and checks its SHA-256 before linking it. Installing bundled skills makes no network calls. Existing unrelated files and skills are never replaced. To uninstall, remove only the symlinks created by the installer.
+There are **27 bundled skills and one optional upstream skill**. To link all 28, run `python3 install.py --target /path/to/skills --all`. Installing `diagramming` by name automatically links its sibling engines (`d2-diagrams` and `excalidraw-diagrams`); each engine can also be installed standalone. Fetching `--all` downloads only the pinned doc-coauthoring text from its publisher and checks its SHA-256 before linking it. Installing bundled skills makes no network calls. Existing unrelated files and skills are never replaced. To uninstall, remove only the symlinks created by the installer.
 
-Python 3.9+ and a filesystem with directory symlink support are needed for installation. Individual skills have their own runtime dependencies. In particular, statechart needs a TypeScript-capable runtime, Java and TLC; app-demo-video uses ffmpeg, ffprobe and uv. Model weights, test footage, provider configuration and logins are not included.
+Python 3.9+ and a filesystem with directory symlink support are needed for installation. Individual skills have their own runtime dependencies. In particular, statechart needs a TypeScript-capable runtime, Java and TLC; app-demo-video uses ffmpeg, ffprobe and uv; d2-diagrams uses the local `d2` CLI (`>= 0.9.0`, e.g., `brew install d2`); excalidraw-diagrams uses Node.js 20+, a one-time cached runtime setup (`skills/excalidraw-diagrams/scripts/setup.sh`), and an existing local Chrome/Chromium headless binary. Model weights, test footage, provider configuration and logins are not included.
 
 See [sources, adaptations, and licenses](THIRD_PARTY_NOTICES.md). This is an independent collection, not an official distribution of the upstream projects.

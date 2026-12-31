@@ -1,0 +1,197 @@
+{
+  "_generatedFrom": "skills/diagramming/references/palette.json",
+  "_doNotEditByHand": "Run skills/diagramming/scripts/sync_palette.py",
+  "version": "1.0.0",
+  "canvas": {
+    "background": "#ffffff",
+    "ink": "#1e293b",
+    "mutedInk": "#475569",
+    "subtleInk": "#64748b",
+    "edge": "#64748b",
+    "edgeLabelBg": "#ffffff"
+  },
+  "typography": {
+    "titleSize": 28,
+    "subtitleSize": 15,
+    "containerSize": 18,
+    "nodeSize": 16,
+    "edgeSize": 13,
+    "evidenceSize": 13,
+    "excalidrawDefaultFamily": 5,
+    "excalidrawSansFamily": 6,
+    "excalidrawMonoFamily": 3
+  },
+  "geometry": {
+    "nodeStrokeWidth": 2,
+    "emphasisStrokeWidth": 3,
+    "containerStrokeWidth": 1,
+    "edgeStrokeWidth": 2,
+    "nodeBorderRadius": 8,
+    "containerBorderRadius": 12,
+    "excalidrawRoughness": 1,
+    "excalidrawCleanRoughness": 0
+  },
+  "roles": {
+    "service": {
+      "category": "entity",
+      "description": "Application service, API, gateway, orchestrator, worker",
+      "fill": "#eff6ff",
+      "stroke": "#2563eb",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": false,
+      "borderRadius": 8
+    },
+    "actor": {
+      "category": "entity",
+      "description": "User, client, browser, mobile app, human operator",
+      "fill": "#f8fafc",
+      "stroke": "#475569",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": false,
+      "borderRadius": 8
+    },
+    "store": {
+      "category": "entity",
+      "description": "Database, cache, queue, index, log, object storage",
+      "fill": "#f0fdfa",
+      "stroke": "#0f766e",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": false,
+      "borderRadius": 8
+    },
+    "external": {
+      "category": "entity",
+      "description": "Third-party API, identity provider, external SaaS",
+      "fill": "#f8fafc",
+      "stroke": "#64748b",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": true,
+      "borderRadius": 8
+    },
+    "decision": {
+      "category": "entity",
+      "description": "Policy gate, branch condition, routing choice",
+      "fill": "#fffbeb",
+      "stroke": "#b45309",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": false,
+      "shape": "diamond"
+    },
+    "ai": {
+      "category": "entity",
+      "description": "LLM, model gateway, retriever, evaluator, agent",
+      "fill": "#f5f3ff",
+      "stroke": "#7c3aed",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": false,
+      "borderRadius": 8
+    },
+    "evidence": {
+      "category": "entity",
+      "description": "Code snippet, JSON payload, schema sample, event log",
+      "fill": "#1e293b",
+      "stroke": "#0f172a",
+      "text": "#e2e8f0",
+      "strokeWidth": 2,
+      "dashed": false,
+      "monospace": true,
+      "borderRadius": 8
+    },
+    "container": {
+      "category": "structure",
+      "description": "Trust boundary, subsystem, deployment zone, phase room",
+      "fill": "#f8fafc",
+      "stroke": "#cbd5e1",
+      "text": "#334155",
+      "strokeWidth": 1,
+      "dashed": false,
+      "fontSize": 18,
+      "borderRadius": 12
+    },
+    "changed": {
+      "category": "status",
+      "description": "Modified, newly introduced, or focal highlight",
+      "fill": "#fff7ed",
+      "stroke": "#c2410c",
+      "text": "#1e293b",
+      "strokeWidth": 3,
+      "dashed": false,
+      "borderRadius": 8
+    },
+    "success": {
+      "category": "status",
+      "description": "Resolved, healthy, confirmed terminal state",
+      "fill": "#f0fdf4",
+      "stroke": "#15803d",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": false,
+      "borderRadius": 8
+    },
+    "danger": {
+      "category": "status",
+      "description": "Failure path, dead-letter queue, alert, rejection",
+      "fill": "#fef2f2",
+      "stroke": "#b91c1c",
+      "text": "#1e293b",
+      "strokeWidth": 2,
+      "dashed": false,
+      "borderRadius": 8
+    }
+  },
+  "statusOverlays": {
+    "status_changed": {
+      "description": "Overlay border for modified/focal entity without erasing entity fill",
+      "stroke": "#c2410c",
+      "strokeWidth": 3
+    },
+    "status_success": {
+      "description": "Overlay border for healthy/resolved entity without erasing entity fill",
+      "stroke": "#15803d",
+      "strokeWidth": 3
+    },
+    "status_danger": {
+      "description": "Overlay border for failed/error entity without erasing entity fill",
+      "stroke": "#b91c1c",
+      "strokeWidth": 3
+    }
+  },
+  "edges": {
+    "default": {
+      "stroke": "#64748b",
+      "fontColor": "#475569",
+      "strokeWidth": 2,
+      "dashed": false
+    },
+    "async": {
+      "stroke": "#64748b",
+      "fontColor": "#475569",
+      "strokeWidth": 2,
+      "dashed": true
+    },
+    "danger": {
+      "stroke": "#b91c1c",
+      "fontColor": "#b91c1c",
+      "strokeWidth": 2,
+      "dashed": true
+    },
+    "accent": {
+      "stroke": "#c2410c",
+      "fontColor": "#c2410c",
+      "strokeWidth": 2,
+      "dashed": false
+    },
+    "success": {
+      "stroke": "#15803d",
+      "fontColor": "#15803d",
+      "strokeWidth": 2,
+      "dashed": false
+    }
+  }
+}

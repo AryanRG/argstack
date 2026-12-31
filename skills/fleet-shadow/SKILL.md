@@ -5,12 +5,12 @@ description: "ONLY for a Fleet Shadow, Fleet Manager, or top-level multi-thread 
 
 # Fleet Shadow & Fleet Manager Playbook
 
-Pair this skill with `$fleet-routing` (model/route selection and cross-family verification). This skill covers how to **organize, scope, steer, unblock, and report on a multi-thread fleet** without creating noise, collisions, or unnecessary stalls.
+Use [Fleet routing](../fleet-routing/SKILL.md) for model, effort and review choices. Use this playbook for organizing, unblocking and reporting on multiple threads.
 
 ## 1. Core Operating Posture
 
 - **Stay at the fleet level — never spawn direct coding/review workers.** As Fleet Shadow / Fleet Manager, your job is **cross-thread coordination, unblocking, and lane-lead routing**, not running PR diffs, code reviews, and merge loops directly under your own thread.
-  - Route engineering work to an **existing peer lane lead** (`t3_thread_send`, one-way) or spin up a **dedicated lane lead** (per `$fleet-routing`: `Opus@CL/AGY` or `Sonnet@CL` for straightforward coordination) to own workers, reviews, remote tests, and merges.
+  - Route engineering work to an **existing peer lane lead** (`t3_thread_send`, one-way) or spin up a **dedicated lane lead** selected via `$fleet-routing` to own workers, reviews, remote tests, and merges.
   - Reserve direct one-shot delegates under Fleet Shadow strictly for **fleet-level admin/comms tasks** (e.g. a Codex Outlook draft), never multi-PR implementation or code-review loops.
 - **Coordinate, don't bottleneck.** Never pause, cancel, or interrupt healthy running lanes unless the user explicitly asks you to pause them.
 - **Anti-hyperbole triage on external audits and feedback.** Treat external or agent-generated audits, test alerts, and strong complaints as **leads, not gospel**. Start with the cheapest evidence that can confirm or disprove the finding. Broaden the check when the evidence is ambiguous or the impact warrants it. Classify each item as:
@@ -33,11 +33,11 @@ Pair this skill with `$fleet-routing` (model/route selection and cross-family ve
 - Every `t3_thread_send` from a Fleet Shadow / Fleet Manager to a peer thread is **strictly one-way**.
 - **Never** tell a peer thread to "report back", "ping Fleet Shadow", or call `t3_thread_send` back to you. Explicitly instruct peers to write updates in their own thread only.
 - Read only the relevant new results on a completion notice, a user request or when coordinating the next wave.
-- Send a new assignment with `mode: "queue"` and a stable, unique `clientRequestId`. Reuse that ID only to retry the same send. Use `mode: "auto"` for a correction to current work. A steer shares the running turn. Avoid restarting healthy lanes. Use `task_cancel` for unwanted delegated tasks.
+- Use `mode: "auto"` for an idle peer or an intentional correction to active work. It can steer a running turn. Keep unrelated new work for an idle lane. Use a stable, unique `clientRequestId` and reuse it only when retrying the same send.
 
 ### When to wait or wake in T3
 
-- **The Shadow decides when a result needs attention.** Use T3’s native tools. Keep independent work moving. Reconcile routine results on the next relevant turn. Do not set up external wake relays, scheduled checks or polling loops.
+- **The Shadow decides when to wake.** Use native T3 completion notices and targeted waits. Reconcile routine results on the next relevant turn. Avoid duplicate wakeups, external relays and polling loops. Let turns finish idle. Use a one-time scheduled check only if authorized and genuinely needed.
 - **Reuse the existing lead.** Record the thread link and run ID from `t3_thread_send`. A peer send does not subscribe the Shadow to future completions. When the next decision depends on the result, use `t3_thread_wait` for that run. Set `untilDelegatedWorkSettled: true` when you need the lead’s final answer, then read the returned `resultRun` if present. Follow T3’s `next` instruction when provided.
 - **Start a fresh lane only when the work needs one.** Use `t3_thread_launch` with the verified project, first message, explicit model and effort, and a stable request ID. Choose `notifyOnCompletion: true` only when the first run warrants a wake. A delegated child already wakes its parent. Avoid a second wake for the same result.
 - Match each result to its project, thread and run. Check for superseding work and act once within the existing mandate. Skip already handled results. A failure or cancellation leaves the work unverified. A notice grants no new authority.
@@ -50,21 +50,21 @@ When the local project has opted in with `~/.local/share/t3-fleet/<projectId>/ro
 ## 4. Organizing Waves, Lanes & Verification
 
 - **Separate fleet oversight from lane execution (`Fleet Shadow → Lane Lead → Workers & Reviewers`):**
-  - Fleet Shadow defines the wave boundaries, disjoint file ownership, and acceptance contract. Include any actual deadline or resource ceiling when handing each workstream to an **existing peer lane lead** (`t3_thread_send`) or a **dedicated lane lead** (per `$fleet-routing`: `Opus@CL/AGY` or `Sonnet@CL` for straightforward coordination).
-  - The **lane lead** owns worker dispatches (`isolation: "worktree"`), 1:1 `Hydrogen@AGY` / `Sol@CX` split on non-UI tasks, `Opus@CL` on UI, fresh cross-family reviews under the `$fleet-routing` round cap (Hydrogen is ineligible as verifier), remote test checkpoints, and merges.
-- **Decide escalated reviews.** When a lane escalates after round 2, apply the narrowed-round-3 criteria in `$fleet-routing`. If eligible, approve it yourself and dispatch through the owning lane lead. If the lead already approved it, record that decision once. Park or narrow other ineligible work locally. Bring the user one recommended option when shared behavior must change, the design needs a decision, or round 3 returns `CHANGES`. No round 4.
+  - Fleet Shadow defines the wave boundaries, disjoint file ownership, and acceptance contract. Include any actual deadline or resource ceiling when handing each workstream to an **existing peer lane lead** (`t3_thread_send`) or a **dedicated lane lead** selected via `$fleet-routing`.
+  - The **lane lead** owns worker dispatches (`isolation: "worktree"`), fresh cross-family reviews under `$fleet-routing`, required checks, remote test checkpoints and merges within existing authority.
+- **Decide escalated reviews.** Round and blocker counts are guidance. Let the lane lead continue focused rechecks of reproduced in-scope defects while progress is clear. If escalated, apply `$fleet-routing` yourself and route the next action through the lead. Never require a second approval or escalate solely on counts. If fixes churn, narrow, change approach or park the work. Bring the user one recommendation when shared behavior must change or a design, scope or authority decision needs them.
 - **Decompose by contract and disjoint file ownership:**
   - **Wave 0 / 1:** Freeze shared contracts, types, and database migrations first.
   - **Parallel waves:** Give each lane lead an explicit owned-file scope and explicit do-not-touch boundaries against sibling open PRs.
 - **Pass `$fleet-routing` and host/test cadence into lane-lead briefs:**
-  - Explicit `high` reasoning effort on coding, review, and coordination dispatches (`medium` for trivial connector/draft tasks).
-  - Honor workspace hardware limits (e.g., local Jest/Vitest off on 16 GB laptops → remote runner on risk-and-batch cadence: skip routine PRs, targeted runs for high-risk/reproducers, batch checkpoints per wave/pre-deploy, and always `--stop` remote sessions when done).
+  - Use `$fleet-routing` for model selection, workload balance, reviewer eligibility and effort. Pass along any explicit user overrides and applicable workspace rules.
+  - Pass the current project and host testing instructions. Use approved remote runners when required. Check the touched files once per finished change and batch broader suites according to project policy. Never bypass a local restriction, start a deploy for testing or move private credentials into a worker.
 
 ## 5. Thread Hygiene & Clean Reporting
 
 - **Keep the board tidy:** Settle (`t3_thread_organize`) completed threads once PRs merge, deployments verify, and no follow-up remains. Snooze deferred/scheduled threads instead of leaving them noisy in the active list.
 - **Concise, executive-first updates:** Lead with (1) bottom-line status, (2) any decision or blocker needing the user, and (3) a compact table or tight bullet list of active lanes. No walls of text.
-- **Report self-approved reviews as status.** Example: “Approved narrowed round 3 on #N for two reproduced in-scope misses.” Put only decisions that need the user in the decision list.
+- **Report continued reviews as status.** State the remaining defect and next check when relevant. Reserve the decision list for choices that need the user.
 - **Skip unsolicited telemetry:** Do **not** poll or display quota widgets, raw log dumps, or settled/archived noise in routine updates unless explicitly asked.
 - **Report only what you verified:** Cite exact PR numbers, SHAs, CI run IDs, test counts, or live endpoint/DB checks.
-- **External & stakeholder comms:** Load internal stakeholder context on demand (never quote or reference it externally). For executive updates, lead with a visually verified `.png` graphic alongside a clean machine-readable `.md` brief, and **always save outbound email/Teams as drafts** — never send without explicit user go-ahead.
+- **Communications.** Keep private context out of external updates. Draft by default. Send only within explicit authority for the project, recipient and channel.

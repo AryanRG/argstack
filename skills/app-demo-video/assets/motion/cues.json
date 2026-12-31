@@ -1,0 +1,84 @@
+{
+  "source": "walkthrough.mp4",
+  "frames": 570,
+  "cues": [
+    {
+      "start": 1.0,
+      "end": 4.72,
+      "focus": [
+        1130,
+        395,
+        565,
+        106
+      ],
+      "kicker": "01   THE EXCEPTION",
+      "parts": [
+        {
+          "x": 530,
+          "text": "INV-1042"
+        },
+        {
+          "x": 765,
+          "text": " / "
+        },
+        {
+          "x": 850,
+          "text": "Unit price flagged",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "start": 7.6,
+      "end": 11.8,
+      "focus": [
+        1132,
+        496,
+        610,
+        104
+      ],
+      "kicker": "02   THE MATH",
+      "parts": [
+        {
+          "x": 530,
+          "text": "($85 \u2212 $80)"
+        },
+        {
+          "x": 790,
+          "text": "\u00d7 12 reams"
+        },
+        {
+          "x": 1085,
+          "text": "=  $60 over order",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "start": 14.7,
+      "end": 18.85,
+      "focus": [
+        1130,
+        578,
+        610,
+        52
+      ],
+      "kicker": "03   THE DECISION",
+      "parts": [
+        {
+          "x": 530,
+          "text": "Payment held"
+        },
+        {
+          "x": 840,
+          "text": "\u2192"
+        },
+        {
+          "x": 935,
+          "text": "Await $60 credit",
+          "accent": true
+        }
+      ]
+    }
+  ]
+}

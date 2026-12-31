@@ -6,3 +6,6 @@ __pycache__/
 .env.*
 *.jar
 *.onnx
+/local-skills/
+/skills/statechart/scripts/test/
+/skills/statechart/tools/

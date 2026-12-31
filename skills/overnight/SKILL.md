@@ -5,7 +5,7 @@ description: Continue an existing task unattended when the user invokes overnigh
 
 # Overnight
 
-This is a working agreement for this chat and its current assignment. It starts when the user asks for unattended work. A casual mention of bedtime, or a request to explain or edit this skill, does not activate it.
+This is a working agreement for this chat and its current assignment. It starts when the user asks for unattended work. Persistent mode requires a separate explicit request. A casual mention of bedtime, or a request to explain or edit this skill, does not activate it.
 
 ## Before the user leaves
 

@@ -1,0 +1,1 @@
+Selected unmodified shot recipes from [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/6700db2ba80572ebc777b99d72049679fed9840c). For referenced components, see the upstream tree at that revision.
