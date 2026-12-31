@@ -66,6 +66,8 @@ When the local project has opted in with `~/.local/share/t3-fleet/<projectId>/ro
 
 ## 5. Thread Hygiene & Clean Reporting
 
+- **Feed the status view.** If the host's rules describe a status view, follow its format in every final message and pass the lane part into each brief. Take answered questions out of the next status. Rename a lane when you give it a different task.
+- **Ask without stopping the fleet.** An open question tool call blocks your turn, and with it every lane that waits for you. List decisions in the status or the report and keep working. Use the blocking question tool only when nothing can go on. Raise each question in one place only, with one recommendation.
 - **Keep the board tidy:** Settle (`t3_thread_organize`) completed threads once PRs merge, deployments verify, and no follow-up remains. Snooze deferred/scheduled threads instead of leaving them noisy in the active list.
 - **Concise, executive-first updates:** Lead with (1) bottom-line status, (2) any decision or blocker needing the user, and (3) a compact table or tight bullet list of active lanes. No walls of text.
 - **Report continued reviews as status.** State the remaining defect and next check when relevant. Reserve the decision list for choices that need the user.
