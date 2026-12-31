@@ -49,10 +49,12 @@ When the local project has opted in with `~/.local/share/t3-fleet/<projectId>/ro
 
 ## 4. Organizing Waves, Lanes & Verification
 
+- **Scale dynamically.** Size lanes and their subagents by independent work, ownership, memory, disk space, I/O pressure, remaining GitHub requests and provider headroom. Check capacity on the execution host before a wave or new worktree. Reduce concurrency for the affected work as pressure rises. Reuse available results and reserve API capacity for merges and releases. Reassess on material changes. There is no fixed lane or child count.
+- **Enforce READY by SHA.** The owner withdraws READY before further pushes. Reject a stale handoff, require the current head to pass Fleet routing's checks, and verify it still matches at merge time.
 - **Separate fleet oversight from lane execution (`Fleet Shadow → Lane Lead → Workers & Reviewers`):**
   - Fleet Shadow defines the wave boundaries, disjoint file ownership, and acceptance contract. Include any actual deadline or resource ceiling when handing each workstream to an **existing peer lane lead** (`t3_thread_send`) or a **dedicated lane lead** selected via `$fleet-routing`.
-  - The **lane lead** owns worker dispatches (`isolation: "worktree"`), fresh cross-family reviews under `$fleet-routing`, required checks, remote test checkpoints and merges within existing authority.
-- **Decide escalated reviews.** Round and blocker counts are guidance. Let the lane lead continue focused rechecks of reproduced in-scope defects while progress is clear. If escalated, apply `$fleet-routing` yourself and route the next action through the lead. Never require a second approval or escalate solely on counts. If fixes churn, narrow, change approach or park the work. Bring the user one recommendation when shared behavior must change or a design, scope or authority decision needs them.
+  - The **lane lead** owns worker dispatches (`isolation: "worktree"`), independent cross-family reviews under `$fleet-routing`, required checks, remote test checkpoints and merges within existing authority.
+- **Decide escalated reviews.** Round and blocker counts are guidance. Let the lane lead continue focused rechecks of reproduced in-scope defects while progress is clear. If escalated, apply `$fleet-routing` yourself and route the next action through the lead. Never require a second approval or escalate solely on counts. If fixes churn, narrow, change approach or park the work. Decide shared behavior as the owning coordinator within the mandate. Bring the user one recommendation only for reserved decisions, scope expansion or missing authority.
 - **Decompose by contract and disjoint file ownership:**
   - **Wave 0 / 1:** Freeze shared contracts, types, and database migrations first.
   - **Parallel waves:** Give each lane lead an explicit owned-file scope and explicit do-not-touch boundaries against sibling open PRs.

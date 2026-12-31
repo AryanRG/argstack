@@ -56,6 +56,19 @@ class CollectionTest(unittest.TestCase):
             self.assertNotIn("Fable@K", text)
         self.assertNotIn('mode: "queue"', read("fleet-shadow"))
 
+    def test_fleet_handoff(self):
+        policy = (SKILLS / "fleet-routing/SKILL.md").read_text()
+        shadow = (SKILLS / "fleet-shadow/SKILL.md").read_text()
+        self.assertIn("Astra@CX", next(l for l in policy.splitlines() if l.startswith("Lane leads")))
+        self.assertIn("After Kiro expires use **Astra@CX**", policy)
+        self.assertIn("Risk takes priority over quota", policy)
+        self.assertIn("same independent reviewer", policy)
+        self.assertIn("fresh cross-family reviewer on the exact final head", policy)
+        self.assertIn("owning coordinator first", policy)
+        self.assertIn("Withdraw READY", policy)
+        self.assertIn("no fixed lane or child count", shadow)
+        self.assertIn("READY by SHA", shadow)
+
     def test_comment_audit_is_opt_in(self):
         root = SKILLS / "no-comments"
         text = (root / "SKILL.md").read_text()

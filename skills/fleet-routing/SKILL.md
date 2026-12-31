@@ -9,7 +9,7 @@ Keep the user's chosen top-level owner. Apply this policy to new assignments. Re
 
 ## Choose the route
 
-Lane leads are **Opus 5.6@CL** or **standalone Neon@AGY** at `xhigh`. Pick the lead for the work and available capacity. Keep the user's chosen lead in place. The implementation tier never downgrades leadership or verification.
+Lane leads are **Opus 5.6@CL**, **standalone Neon@AGY** at `xhigh`, or **Astra@CX** at normal speed. Pick the lead for the work and available capacity. Keep the user's chosen lead in place. The implementation tier never downgrades leadership or verification.
 
 | Implementation pool | Normal | Surplus or exception |
 | --- | --- | --- |
@@ -17,17 +17,20 @@ Lane leads are **Opus 5.6@CL** or **standalone Neon@AGY** at `xhigh`. Pick the l
 | Antigravity (AGY, `antigravity`) | Helium@AGY | Neon@AGY at `xhigh` |
 | Codex CPA (CX, `codex_proxy`) | Sol 6.2@CX | Astra@CX at normal speed |
 
-Use normal for new implementation, including UI and repairs. Match the task and distribute comparable work across eligible pools. Upgrade within the pool when the user or active host policy enables surplus, when current quota is likely to expire unused, or when a specific hard problem warrants escalation. Assess each pool separately. Respect narrower overrides. Stop using the exception when its scope ends, capacity becomes constrained or the user withdraws it. Without evidence or an active override, use normal. Never infer surplus from an old date, launch extra workers to consume it or interrupt running work.
+**Risk takes priority over quota.** Use Opus, standalone Neon or Astra even at normal capacity for money, credits, posting, access, authentication, provisioning, migrations, data deletion, builder generation, public exposure and production-bound changes. Classify by behavior, including changes in UI, shared code or tests. If no suitable route is available, defer or escalate instead of downgrading.
 
+Use normal for routine implementation, including low-risk UI, help pages, tests and repairs. Match the task and distribute comparable work across eligible pools. Upgrade within the pool when the user or active host policy enables surplus, when current quota is likely to expire unused, or when a specific hard problem warrants escalation. Assess each pool separately. Respect narrower overrides. Stop using the exception when its scope ends, capacity becomes constrained or the user withdraws it. Without evidence or an active override, use normal. Never infer surplus from an old date, launch extra workers to consume it or interrupt running work.
+
+- Customer-facing writing defaults to Astra@CX. After Kiro expires use **Astra@CX** at normal speed regardless of tier. No automatic substitution of Opus or paid Pi.
 - For open investigations and cross-repository analysis, use Astra@CX or standalone Neon@AGY. For architecture, design and taste, start with Astra or Neon. Use direct Codex (`codex`) for browser, computer use or connectors that need its integrations.
-- Reserve Fable 5.2 for high-value advisory work. The active route is **Fable@Pi** (`pi_anthropic_api`, `claude-api-credits/api-credits/fable-5-2`). It spends API credits. Use it only within explicit spending authority, never as an automatic fallback. If absent, report the advisory seat unavailable. Kiro is inactive. Only after explicit reactivation may Fable 5.2 use Kiro's custom entry. Never use Kiro for another model.
+- Reserve Fable 5.2 for high-value advisory work. The active route is **Fable@Pi** (`pi_anthropic_api`, `claude-api-credits/api-credits/fable-5-2`). It spends API credits. Use it only within explicit spending authority, never as an automatic fallback. If absent, report the advisory seat unavailable. Kiro is inactive unless an unexpired local writing exception applies. After expiry it requires explicit reactivation. Never use Kiro for another model.
 - Use the full live catalog, including omitted models. Keep the exact advertised slug and provider. For unversioned families choose the newest stable numeric version. Report an unavailable route. Never silently switch billing, accounts or providers. CPA handles allocation.
 - Use `serviceTier=default` (Standard) and `reasoningEffort=high` for Sol and Astra where offered. For Claude use `medium` and enable ultracode where supported, except for trivial work. Use Helium at `high` where available. Leads can adjust effort within user constraints. Use standalone Neon only with `thought_level=xhigh`. Never use Orchestrator (Neon). If `xhigh` is unavailable, skip Neon. Persistent mode needs an explicit request.
 - For authorized delegation use the host's dispatch tool. In T3 pass the exact model and `target.providerInstanceId` to `delegate_task`. Verify the route from returned metadata. Follow host capacity, testing and cloud rules.
 
 ## Independent verification
 
-Run the permitted acceptance checks. Identify missing evidence. The reviewer must be new to the decision and implementation, even when the lane lead uses the same model. An advisor who helped shape the change cannot accept it. Use a fresh independent reviewer for each review and recheck. In T3 use a new review-role `delegate_task`. Send fixes and implementation follow-ups to the original worker when appropriate.
+Run the permitted acceptance checks. Identify missing evidence. The initial reviewer must be independent of planning and implementation and from a different model family. An advisor who helped shape a change cannot accept it. Return fixes to the original implementer where practical. The same independent reviewer can recheck their own findings using the original reproducer and changed diff. Respect the host's review tools. If it requires a fresh task, use a new review-role `delegate_task` with the prior evidence. Never turn the author into the reviewer.
 
 | Author | Independent reviewer |
 | --- | --- |
@@ -37,7 +40,7 @@ Run the permitted acceptance checks. Identify missing evidence. The reviewer mus
 
 Only Opus 5.6, standalone Neon and Astra can sign off. Never use Sol, Sonnet, Helium, Hydrogen or a small model for verification, including fallback and visual acceptance. Use actual screenshots and expected interactions for UI review. If a required reviewer is unavailable, report what remains pending.
 
-Count a completed ultracode verification once when the reviewers were independent and the required checks and family separation are evidenced. Add only missing checks. For consequential changes to access, money, posting, deletion, migrations or production, require a fresh independent cross-family review of the affected behavior. Neither verification nor council advice replaces required tests, browser evidence or live read-back.
+Count an independent ultracode verification once if it meets the applicable review requirements. For high-risk work, require a fresh cross-family reviewer on the exact final head, independent of the author, planners and earlier review rounds. A returning reviewer’s delta check alone cannot sign off on that head. Never duplicate a qualifying final review. Preserve required tests, browser evidence and live read-back.
 
 ## Accept or escalate
 
@@ -46,18 +49,18 @@ Before implementing a change to authentication, provisioning, or a security flow
 Use this sequence for new reviews of work our agents author or fix. Review each new head of someone else’s PR on its merits without counting rounds.
 
 1. **Set the contract.** Every review brief names the revision, supported behavior, acceptance checks, and excluded classes of edge cases. Round 1 audits the full agreed scope. Ask reviewers returning `CHANGES` to tie each blocker to an in-scope failure and give a reproducer or observable evidence. Record out-of-scope observations, including adjacent issues and unrequested refactors, only as non-blocking follow-ups in every round.
-2. **Recheck the fix.** Give the fresh reviewer the same contract, prior findings and dispositions, the diff since the reviewed revision, and new check results. Verify the fixes and regressions the delta could introduce. Reopen the full audit only if the architecture or approach changed.
+2. **Recheck the fix.** Give the reviewer the same contract, prior findings and dispositions, the diff since the reviewed revision, and new check results. Verify the fixes and regressions the delta could introduce. Reopen the full audit only if the architecture or approach changed.
 3. **Settle code before visual acceptance.** Once code passes, send the named visual reviewer evidence from that revision. If a later patch affects a reviewed state, refresh its screenshots and recheck that state after code settles. Code and visual checks on one revision may belong to the same round.
 4. **Reassess progress.** Use a second-round `CHANGES` or more than three blockers as a prompt to reassess. Round and blocker counts are guidance. Counts alone never require stopping, escalating or seeking approval. The lane lead decides, or the owning orchestrator or Fleet Shadow decides if escalated.
 
 **Continue focused reviews** while the owner can reproduce the remaining in-scope defects on the reviewed revision and identify a specific fix and check that will move the work forward. This can include round 4 or later. Keep one record of the reviewed SHA, all remaining blockers, reproducers, prior attempts and proposed changes. A change of reviewer, implementer or gate carries that history forward.
 
-Keep the fix within the original file scope and preserve shared and cross-connector behavior, even in files already touched. Name the implementer and use a fresh independent cross-family reviewer for each recheck. Give them the prior findings, fix diff and check results. The owner may restore a shared edit exactly to the target base and verify unaffected consumers.
+Keep the fix within the original file scope and preserve shared and cross-connector behavior, even in files already touched. Name the implementer and keep rechecks independent and cross-family. Give them the prior findings, fix diff and check results. The owner may restore a shared edit exactly to the target base and verify unaffected consumers.
 
-Flag any proposed expansion into shared code before editing. If shared behavior must change, take one recommendation to the user. For shared connector edits or reversions, the reviewer compares representative unaffected integrations’ descriptions and outcomes before and after the change. Include worst-case input timing when the change affects input processing or performance.
+Flag any proposed expansion into shared code before editing. Route shared-behavior decisions to the owning coordinator first. The coordinator decides within the delegated scope. Only reserved decisions, scope expansions or missing authority go to the user with one recommendation. For shared connector edits or reversions, the reviewer compares representative unaffected integrations’ descriptions and outcomes before and after the change. Include worst-case input timing when the change affects input processing or performance.
 
 **Stop unproductive loops early.** If fixes repeat, cause new regressions or expose unrelated failures, check the design assumption and implementer fit before another patch. Gather missing evidence, narrow the work, change approach or park it with a reason. Bring the user one recommendation when a design, scope or authority decision needs them. Keep unresolved in-scope blockers open.
 
-Accept when the agreed contract, independent review and required checks pass. Merge only with existing authority.
+**Freeze READY at the reviewed SHA.** Mark READY only when the contract, independent sign-off and all required checks pass. Record the SHA in the handoff. Withdraw READY before any further push and notify the merge owner. Any head change invalidates acceptance. Recheck the delta, repeat required gates and issue a new READY for that head. The merge owner must compare the live head with the recorded SHA immediately before merging and use an expected-head guard where supported. Stop on mismatch. Merge only with existing authority.
 
 On failure, give the owner the reproducer, expected and observed behavior, attempted fix and evidence. Pass scope changes and cross-lane decisions to the owning lead. Record the next action where the project tracks work.
