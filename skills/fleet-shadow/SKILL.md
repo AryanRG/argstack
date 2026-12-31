@@ -66,7 +66,7 @@ When the local project has opted in with `~/.local/share/t3-fleet/<projectId>/ro
 
 ## 5. Thread Hygiene & Clean Reporting
 
-- **Questions and status.** Follow [questions and status](references/questions-and-status.md), or the host's own format where its rules define one.
+- **Questions and status.** Follow [questions and status](references/questions-and-status.md), or the host's own format where its rules define one. With several Shadows, each is a department: answer and watch only your own lanes, and talk to another Shadow yourself instead of letting a lane do it.
   - Answer a lane's question at once. Bring the user only a reserved decision, verified, in your own words, with one recommendation. Never forward a raw question.
   - Never let your own question block the fleet. List decisions in your status and keep working. Raise each question in one place only.
   - Check idle lanes and open question prompts, so no lane stands still unnoticed.

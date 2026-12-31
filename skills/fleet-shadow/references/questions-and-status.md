@@ -24,6 +24,21 @@ Before asking, look at the task, the rules, the recorded decisions, the code and
 
 Never open a question prompt for the user from a lane.
 
+## Several coordinators: departments
+
+When more than one coordinator runs, treat each as a department with its own lanes.
+
+    helper or reviewer -> the lead that started it -> its own coordinator -> the user
+
+- Every lane belongs to exactly one coordinator. A helper belongs to whoever its lead belongs to.
+- Questions, approvals and requests for work go one step up, never sideways and never past a step.
+- A lane never writes to another coordinator or that coordinator's lanes, also when the topic lies there. Its own coordinator asks the other one and brings the answer back.
+- A coordinator that gets a question from another department's lane doesn't decide it. It sends the lane back in one line and tells that lane's coordinator.
+- A coordinator's watch reads only its own lanes. Otherwise one department's failures and questions wake the other.
+- Keep the assignment in one file that every watch and dashboard reads, by group with single exceptions. Group a new lane when you start it.
+- Name in every brief whom the lane asks. Tell it to pass that on to its helpers.
+- One exception: something is breaking or leaking right now. Stop it first and tell your own coordinator at the same moment.
+
 ## Coordinators answer
 
 1. Answer at once from the brief, the decisions, the code or a cheap check. Give a clear answer and the next step.
