@@ -11,7 +11,6 @@ POOLS = {
     "Claude weekly": 300,
     "Gemini weekly": 900,
     "AGY Claude + GPT weekly": 900,
-    "Kiro monthly": 300,
 }
 
 

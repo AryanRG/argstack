@@ -1,6 +1,6 @@
 # argstack
 
-A collection of agent skills for building software, reviewing changes, preparing documents, and working unattended. The same skill directory can be linked into multiple agent runtimes, including Codex, Claude Code, Pi and Kiro. Each harness still supplies its own tools, permissions and model access.
+A collection of agent skills for building software, reviewing changes, preparing documents, and working unattended. The same skill directory can be linked into multiple agent runtimes, including Codex, Claude Code and Pi. Each harness still supplies its own tools, permissions and model access.
 
 ## Try it
 

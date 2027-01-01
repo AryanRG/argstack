@@ -47,7 +47,7 @@ class CollectionTest(unittest.TestCase):
             self.assertIn(f"| {normal} | {elevated}", policy)
         self.assertIn("thought_level=xhigh", policy)
         self.assertIn("serviceTier=default", policy)
-        self.assertIn("Kiro is inactive", policy)
+        self.assertNotIn("kiro", policy.lower())
         self.assertIn("Default to three seats", read("council"))
         self.assertNotIn("kiro_proxy", read("council"))
         for text in (policy, read("council")):
@@ -60,7 +60,7 @@ class CollectionTest(unittest.TestCase):
         policy = (SKILLS / "fleet-routing/SKILL.md").read_text()
         shadow = (SKILLS / "fleet-shadow/SKILL.md").read_text()
         self.assertIn("Astra@CX", next(l for l in policy.splitlines() if l.startswith("Lane leads")))
-        self.assertIn("After Kiro expires use **Astra@CX**", policy)
+        self.assertIn("For customer-facing writing use **Astra@CX**", policy)
         self.assertIn("Risk takes priority over quota", policy)
         self.assertIn("same independent reviewer", policy)
         self.assertIn("fresh cross-family reviewer on the exact final head", policy)

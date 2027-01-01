@@ -27,7 +27,7 @@ class HeadroomTests(unittest.TestCase):
         for rows in ([], [None], [{}], [self.sample, self.sample],
                      [dict(self.sample, checked="yesterday")],
                      [dict(self.sample, session="a\nb")]):
-            self.assertEqual(quota.render(rows, 1002).count(" unknown"), 5)
+            self.assertEqual(quota.render(rows, 1002).count(" unknown"), 4)
 
     def test_separate_provider_ages(self):
         old = dict(self.sample, deadline=2000)
@@ -49,6 +49,13 @@ class HeadroomTests(unittest.TestCase):
         renewed = dict(agy, overall="95% left", session="5h 45%", deadline=1400,
                        sessionDeadline=1200)
         self.assertIn("AGY Claude + GPT weekly 95% left | 5h 45%", quota.render([renewed], 1100))
+
+    def test_retired_provider_is_ignored_in_older_snapshots(self):
+        old = dict(self.sample, label="Kiro monthly")
+        result = quota.render([old, self.sample], 1010)
+        self.assertNotIn("Kiro", result)
+        self.assertEqual(len(result.splitlines()), 4)
+        self.assertIn("Claude weekly 42% left", result)
 
     def test_instructions(self):
         for skill in ("fleet-routing", "fleet-shadow"):
